@@ -29,6 +29,9 @@ import StockManagement from "@/pages/stock/stock-management";
 import Billing from "@/pages/billing/billing";
 import BalanceSheet from "@/pages/billing/balance-sheet";
 
+// Scheduled Procedures
+import ScheduledProcedures from "@/pages/scheduled-procedures";
+
 function Router() {
   return (
     <Switch>
@@ -54,6 +57,9 @@ function Router() {
       {/* Billing Routes */}
       <ProtectedRoute path="/billing/bills" component={Billing} />
       <ProtectedRoute path="/billing/balance-sheet" component={BalanceSheet} />
+      
+      {/* Scheduled Procedures */}
+      <ProtectedRoute path="/scheduled-procedures" component={ScheduledProcedures} />
       
       <Route component={NotFound} />
     </Switch>

@@ -41,17 +41,26 @@ const procedureSchema = z.object({
   name: z.string().min(1, "Procedure name is required"),
   description: z.string().optional(),
   duration: z.string().optional(),
-  price: z.string().optional(),
+  price: z.string().min(1, "Price is required"),
   category: z.string().default("panchakarma"),
+});
+
+const priceSettingsSchema = z.object({
+  consultationFee: z.string().min(1, "Consultation fee is required"),
+  emergencyFee: z.string().min(1, "Emergency fee is required"),
+  roomCharges: z.string().min(1, "Room charges are required"),
+  registrationFee: z.string().min(1, "Registration fee is required"),
 });
 
 type HospitalSettingsForm = z.infer<typeof hospitalSettingsSchema>;
 type ProcedureForm = z.infer<typeof procedureSchema>;
+type PriceSettingsForm = z.infer<typeof priceSettingsSchema>;
 
 export default function Masters() {
   const { toast } = useToast();
   const [editingProcedure, setEditingProcedure] = useState<any>(null);
   const [showProcedureForm, setShowProcedureForm] = useState(false);
+  const [editingPrices, setEditingPrices] = useState(false);
 
   const { data: hospitalSettings } = useQuery({
     queryKey: ["/api/hospital-settings"],

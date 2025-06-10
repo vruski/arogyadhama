@@ -409,7 +409,7 @@ export default function Billing() {
                               onClick={() => printBill(bill)}
                             >
                               <PrinterCheck className="w-4 h-4 mr-1" />
-                              PrinterCheck
+                              Print
                             </Button>
                           </div>
                           {bill.paymentStatus !== 'paid' && (

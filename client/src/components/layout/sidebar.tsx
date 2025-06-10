@@ -97,6 +97,11 @@ export default function Sidebar() {
       href: "/billing/balance-sheet",
       icon: BarChart3,
     },
+    {
+      label: "Scheduled Procedures",
+      href: "/scheduled-procedures",
+      icon: Calendar,
+    },
   ];
 
   const filteredItems = sidebarItems.filter(item => 
