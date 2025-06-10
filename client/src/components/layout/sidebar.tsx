@@ -102,6 +102,12 @@ export default function Sidebar() {
       href: "/scheduled-procedures",
       icon: Calendar,
     },
+    {
+      label: "Appointments",
+      href: "/appointments",
+      icon: Calendar,
+      badge: dashboardStats?.pendingAppointments,
+    },
   ];
 
   const filteredItems = sidebarItems.filter(item => 

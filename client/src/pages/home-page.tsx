@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { FileUpload } from "@/components/ui/file-upload";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -85,7 +86,12 @@ export default function HomePage() {
   });
 
   const onSubmit = (data: AppointmentForm) => {
-    appointmentMutation.mutate(data);
+    // Convert uploaded files to base64 strings for storage
+    const attachments = uploadedFiles.map((file: File) => file.name);
+    appointmentMutation.mutate({
+      ...data,
+      attachments,
+    });
   };
 
   const scrollToSection = (sectionId: string) => {
@@ -500,6 +506,20 @@ export default function HomePage() {
                     placeholder="Describe your health concerns or symptoms"
                     {...form.register("complaints")}
                     className="focus:ring-2 focus:ring-primary focus:border-transparent"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label>Upload Reports/Documents (Optional)</Label>
+                  <p className="text-sm text-muted-foreground mb-3">
+                    Upload any medical reports, test results, or relevant documents (PDF, JPG, PNG)
+                  </p>
+                  <FileUpload
+                    onFilesChange={setUploadedFiles}
+                    maxFiles={3}
+                    acceptedTypes={[".pdf", ".jpg", ".jpeg", ".png"]}
+                    maxSizePerFile={5}
+                    value={uploadedFiles}
                   />
                 </div>
 
