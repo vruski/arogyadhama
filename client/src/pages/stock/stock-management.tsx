@@ -82,6 +82,9 @@ export default function StockManagement() {
     },
   });
 
+  // Ensure lowStockMedicines is always an array
+  const safeLoweStockMedicines = Array.isArray(lowStockMedicines) ? lowStockMedicines : [];
+
   const medicineForm = useForm<MedicineForm>({
     resolver: zodResolver(medicineSchema),
     defaultValues: {
@@ -212,7 +215,7 @@ export default function StockManagement() {
       medicine.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       medicine.manufacturer?.toLowerCase().includes(searchQuery.toLowerCase());
     
-    const matchesStock = !stockFilter || 
+    const matchesStock = !stockFilter || stockFilter === "all" || 
       (stockFilter === "low" && medicine.quantity <= medicine.reorderLevel) ||
       (stockFilter === "normal" && medicine.quantity > medicine.reorderLevel) ||
       (stockFilter === "out" && medicine.quantity === 0);
@@ -288,7 +291,7 @@ export default function StockManagement() {
               <AlertTriangle className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-destructive">{lowStockMedicines.length}</div>
+              <div className="text-2xl font-bold text-destructive">{safeLoweStockMedicines.length}</div>
               <p className="text-xs text-muted-foreground">
                 Need immediate attention
               </p>
@@ -361,7 +364,7 @@ export default function StockManagement() {
                         <SelectValue placeholder="All medicines" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">All Medicines</SelectItem>
+                        <SelectItem value="all">All Medicines</SelectItem>
                         <SelectItem value="normal">In Stock</SelectItem>
                         <SelectItem value="low">Low Stock</SelectItem>
                         <SelectItem value="out">Out of Stock</SelectItem>
@@ -501,14 +504,14 @@ export default function StockManagement() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                {lowStockMedicines.length === 0 ? (
+                {safeLoweStockMedicines.length === 0 ? (
                   <div className="text-center py-8 text-muted-foreground">
                     <Package className="mx-auto h-12 w-12 text-muted-foreground/50 mb-4" />
                     <p>All medicines are well stocked!</p>
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    {lowStockMedicines.map((medicine: any) => (
+                    {safeLoweStockMedicines.map((medicine: any) => (
                       <div
                         key={medicine.id}
                         className="p-4 bg-red-50 border border-red-200 rounded-lg"
