@@ -97,7 +97,7 @@ export default function IPDReport() {
       patient?.phone.includes(searchQuery) ||
       admission.ipdNumber?.toLowerCase().includes(searchQuery.toLowerCase());
     
-    const matchesStatus = !statusFilter || admission.status === statusFilter;
+    const matchesStatus = !statusFilter || statusFilter === "all" || admission.status === statusFilter;
     
     const matchesDate = !dateFilter || 
       new Date(admission.admissionDate).toISOString().split('T')[0] === dateFilter;

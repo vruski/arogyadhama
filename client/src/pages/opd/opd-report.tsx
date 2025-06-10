@@ -95,7 +95,7 @@ export default function OPDReport() {
       patient?.phone.includes(searchQuery) ||
       visit.opdNumber?.toLowerCase().includes(searchQuery.toLowerCase());
     
-    const matchesStatus = !statusFilter || visit.status === statusFilter;
+    const matchesStatus = !statusFilter || statusFilter === "all" || visit.status === statusFilter;
     
     const matchesDate = !dateFilter || 
       new Date(visit.visitDate).toISOString().split('T')[0] === dateFilter;

@@ -99,7 +99,7 @@ export default function Billing() {
       patient?.phone.includes(searchQuery) ||
       bill.billNumber?.toLowerCase().includes(searchQuery.toLowerCase());
     
-    const matchesStatus = !statusFilter || bill.paymentStatus === statusFilter;
+    const matchesStatus = !statusFilter || statusFilter === "all" || bill.paymentStatus === statusFilter;
     
     const matchesDate = !dateFilter || 
       new Date(bill.billDate).toISOString().split('T')[0] === dateFilter;
@@ -315,7 +315,7 @@ export default function Billing() {
                   className="w-full"
                   onClick={() => {
                     setSearchQuery("");
-                    setStatusFilter("");
+                    setStatusFilter("all");
                     setDateFilter("");
                   }}
                 >

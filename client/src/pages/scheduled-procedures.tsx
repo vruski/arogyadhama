@@ -43,7 +43,7 @@ export default function ScheduledProcedures() {
     queryKey: ["/api/scheduled-procedures", { date: selectedDate, status: statusFilter }],
     queryFn: async () => {
       let url = `/api/scheduled-procedures?date=${selectedDate}`;
-      if (statusFilter) {
+      if (statusFilter && statusFilter !== "all") {
         url += `&status=${statusFilter}`;
       }
       const response = await apiRequest("GET", url);
@@ -224,7 +224,7 @@ export default function ScheduledProcedures() {
                   className="w-full"
                   onClick={() => {
                     setSelectedDate(new Date().toISOString().split('T')[0]);
-                    setStatusFilter("");
+                    setStatusFilter("all");
                   }}
                 >
                   Reset Filters
