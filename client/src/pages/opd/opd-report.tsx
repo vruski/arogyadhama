@@ -259,7 +259,7 @@ export default function OPDReport() {
                       <SelectValue placeholder="All consultants" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">All Consultants</SelectItem>
+                      <SelectItem value="all">All Consultants</SelectItem>
                       {consultants.map((consultant: any) => (
                         <SelectItem key={consultant.id} value={consultant.id.toString()}>
                           {consultant.name}
@@ -277,7 +277,7 @@ export default function OPDReport() {
                     <SelectValue placeholder="All statuses" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">All Statuses</SelectItem>
+                    <SelectItem value="all">All Statuses</SelectItem>
                     <SelectItem value="active">Active</SelectItem>
                     <SelectItem value="completed">Completed</SelectItem>
                     <SelectItem value="follow-up">Follow-up</SelectItem>

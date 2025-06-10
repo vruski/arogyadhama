@@ -293,7 +293,7 @@ export default function BalanceSheet() {
                       <SelectValue placeholder="All consultants" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">All Consultants</SelectItem>
+                      <SelectItem value="all">All Consultants</SelectItem>
                       {consultants.map((consultant: any) => (
                         <SelectItem key={consultant.id} value={consultant.id.toString()}>
                           Dr. {consultant.name}
