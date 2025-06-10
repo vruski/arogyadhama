@@ -30,6 +30,10 @@ export const hospitalSettings = pgTable("hospital_settings", {
   tagline: text("tagline"),
   description: text("description"),
   theme: text("theme").default("default"),
+  consultationFee: text("consultation_fee").default("500"),
+  emergencyFee: text("emergency_fee").default("1000"),
+  roomCharges: text("room_charges").default("2000"),
+  registrationFee: text("registration_fee").default("100"),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 

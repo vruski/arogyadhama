@@ -102,10 +102,26 @@ export default function Masters() {
     },
   });
 
-  // Update form when data loads
+  const priceForm = useForm<PriceSettingsForm>({
+    resolver: zodResolver(priceSettingsSchema),
+    defaultValues: {
+      consultationFee: hospitalSettings?.consultationFee || "500",
+      emergencyFee: hospitalSettings?.emergencyFee || "1000",
+      roomCharges: hospitalSettings?.roomCharges || "2000",
+      registrationFee: hospitalSettings?.registrationFee || "100",
+    },
+  });
+
+  // Update forms when data loads
   useState(() => {
     if (hospitalSettings) {
       hospitalForm.reset(hospitalSettings);
+      priceForm.reset({
+        consultationFee: hospitalSettings.consultationFee || "500",
+        emergencyFee: hospitalSettings.emergencyFee || "1000",
+        roomCharges: hospitalSettings.roomCharges || "2000",
+        registrationFee: hospitalSettings.registrationFee || "100",
+      });
     }
   });
 
@@ -145,6 +161,29 @@ export default function Masters() {
       setEditingProcedure(null);
       setShowProcedureForm(false);
       procedureForm.reset();
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  const priceSettingsMutation = useMutation({
+    mutationFn: (data: PriceSettingsForm) =>
+      apiRequest("PUT", "/api/hospital-settings", {
+        ...hospitalSettings,
+        ...data,
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/hospital-settings"] });
+      toast({
+        title: "Prices Updated",
+        description: "Price settings have been updated successfully.",
+      });
+      setEditingPrices(false);
     },
     onError: (error: Error) => {
       toast({
@@ -203,6 +242,10 @@ export default function Masters() {
     procedureForm.reset();
   };
 
+  const onPriceSettingsSubmit = (data: PriceSettingsForm) => {
+    priceSettingsMutation.mutate(data);
+  };
+
   return (
     <DashboardLayout>
       <div className="space-y-6">
@@ -218,10 +261,14 @@ export default function Masters() {
         </div>
 
         <Tabs defaultValue="hospital" className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="hospital" className="flex items-center">
               <Building className="w-4 h-4 mr-2" />
               Hospital Settings
+            </TabsTrigger>
+            <TabsTrigger value="prices" className="flex items-center">
+              <Settings className="w-4 h-4 mr-2" />
+              Price Settings
             </TabsTrigger>
             <TabsTrigger value="procedures" className="flex items-center">
               <Stethoscope className="w-4 h-4 mr-2" />
@@ -336,6 +383,157 @@ export default function Masters() {
                       </>
                     )}
                   </Button>
+                </form>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="prices" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-serif text-primary flex items-center">
+                  <Settings className="mr-2 h-5 w-5" />
+                  Price Settings
+                </CardTitle>
+                <CardDescription>
+                  Configure consultation fees, procedure prices, and other charges
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={priceForm.handleSubmit(onPriceSettingsSubmit)} className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <Label htmlFor="consultationFee">Consultation Fee (₹) *</Label>
+                      <Input
+                        id="consultationFee"
+                        type="number"
+                        step="0.01"
+                        placeholder="500"
+                        {...priceForm.register("consultationFee")}
+                        className="focus:ring-2 focus:ring-primary"
+                        disabled={!editingPrices}
+                      />
+                      {priceForm.formState.errors.consultationFee && (
+                        <p className="text-sm text-red-500">
+                          {priceForm.formState.errors.consultationFee.message}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="emergencyFee">Emergency Consultation (₹) *</Label>
+                      <Input
+                        id="emergencyFee"
+                        type="number"
+                        step="0.01"
+                        placeholder="1000"
+                        {...priceForm.register("emergencyFee")}
+                        className="focus:ring-2 focus:ring-primary"
+                        disabled={!editingPrices}
+                      />
+                      {priceForm.formState.errors.emergencyFee && (
+                        <p className="text-sm text-red-500">
+                          {priceForm.formState.errors.emergencyFee.message}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <Label htmlFor="roomCharges">Room Charges (₹/day) *</Label>
+                      <Input
+                        id="roomCharges"
+                        type="number"
+                        step="0.01"
+                        placeholder="2000"
+                        {...priceForm.register("roomCharges")}
+                        className="focus:ring-2 focus:ring-primary"
+                        disabled={!editingPrices}
+                      />
+                      {priceForm.formState.errors.roomCharges && (
+                        <p className="text-sm text-red-500">
+                          {priceForm.formState.errors.roomCharges.message}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="registrationFee">Registration Fee (₹) *</Label>
+                      <Input
+                        id="registrationFee"
+                        type="number"
+                        step="0.01"
+                        placeholder="100"
+                        {...priceForm.register("registrationFee")}
+                        className="focus:ring-2 focus:ring-primary"
+                        disabled={!editingPrices}
+                      />
+                      {priceForm.formState.errors.registrationFee && (
+                        <p className="text-sm text-red-500">
+                          {priceForm.formState.errors.registrationFee.message}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  <div className="flex items-center justify-between">
+                    <div className="text-sm text-muted-foreground">
+                      {editingPrices ? 
+                        "Make changes to price settings and save when ready." : 
+                        "Click Edit Prices to modify consultation fees and charges."
+                      }
+                    </div>
+                    <div className="flex space-x-2">
+                      {!editingPrices ? (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() => setEditingPrices(true)}
+                        >
+                          <Edit className="w-4 h-4 mr-2" />
+                          Edit Prices
+                        </Button>
+                      ) : (
+                        <>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => {
+                              setEditingPrices(false);
+                              priceForm.reset({
+                                consultationFee: hospitalSettings?.consultationFee || "500",
+                                emergencyFee: hospitalSettings?.emergencyFee || "1000", 
+                                roomCharges: hospitalSettings?.roomCharges || "2000",
+                                registrationFee: hospitalSettings?.registrationFee || "100",
+                              });
+                            }}
+                          >
+                            Cancel
+                          </Button>
+                          <Button
+                            type="submit"
+                            disabled={priceSettingsMutation.isPending}
+                            className="bg-primary text-white hover:bg-primary/90"
+                          >
+                            {priceSettingsMutation.isPending ? (
+                              <>
+                                <Upload className="w-4 h-4 mr-2 animate-spin" />
+                                Updating...
+                              </>
+                            ) : (
+                              <>
+                                <Save className="w-4 h-4 mr-2" />
+                                Save Prices
+                              </>
+                            )}
+                          </Button>
+                        </>
+                      )}
+                    </div>
+                  </div>
                 </form>
               </CardContent>
             </Card>
