@@ -1,0 +1,40 @@
+Build a full stack, fully functional, and deployable Hospital Management System web application with a modern Ayurveda-inspired UI. The application should include:
+
+Landing/Main Page:
+Ayurveda-themed visuals, including Panchakarma procedure images.
+Editable hospital branding (name, address, contact, logo, theme selection).
+Navigation Bar:
+Links to: About, Consultants, Scheduled Procedures, Book an Appointment, and Login.
+Masters/Admin Page:
+Upload/edit Panchakarma and other procedure images.
+Update hospital information and branding.
+Manage consultant information (name, registration number, photo, contact, login credentials; add/edit/remove consultants).
+Consultants Page:
+List consultants dynamically from master page edits.
+Authentication:
+Role-based login for consultants and admin.
+Dashboard (Post-login):
+Daily appointment list (with patient contact details).
+Low stock alerts.
+Sidebar Navigation:
+Add OPD, Add IPD, OPD Report, IPD Report, Follow-up Masters, Stock Details, Billing, Balance Sheet.
+Add OPD:
+Register new patients (auto-generated OPD number, date, vitals, complaints, prescribed treatments, payment info, file attachments).
+Add prescribed medicines directly from stock (auto-calculate prices), with printable reports.
+Add IPD:
+Convert OPD patients to IPD with daily procedure logging, inventory deduction, discharge, and auto-billing.
+Schedule procedures (show in Scheduled Procedures list with partial details for privacy).
+Reporting:
+OPD/IPD: View/search/sort patient visits, access complete visit details, make edits (IPD), add procedures, upload reports.
+Stock Management:
+Add/edit medicines (name, price, quantity, re-order reminder, manufacturer).
+Follow-Up:
+Add new vitals, complaints, treatments, and billing for follow-up visits; reflects in patient history.
+Billing:
+View, reprint, search all OPD/IPD bills by date/name.
+Book an Appointment (Public page):
+Patients book by entering name, phone, date, complaints, and attaching reports (without login).
+Admin Functions:
+View/edit all master data and manage all sections permissions via the Masters page.
+Balance Sheet:
+View total consultation fees (by consultant), medicine sales, and IPD billings.
