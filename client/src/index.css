@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(35, 32%, 98%);
+  --foreground: hsl(84, 33%, 12%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(84, 33%, 12%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(84, 33%, 12%);
+  --border: hsl(60, 11%, 85%);
+  --input: hsl(60, 11%, 85%);
+  --primary: hsl(84, 33%, 22%);
+  --primary-foreground: hsl(35, 32%, 98%);
+  --secondary: hsl(35, 40%, 70%);
+  --secondary-foreground: hsl(84, 33%, 12%);
+  --accent: hsl(113, 26%, 65%);
+  --accent-foreground: hsl(84, 33%, 12%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(84, 33%, 22%);
+  --radius: 0.5rem;
+  --ayur-primary: hsl(84, 33%, 22%);
+  --ayur-secondary: hsl(35, 40%, 70%);
+  --ayur-accent: hsl(113, 26%, 65%);
+  --ayur-neutral: hsl(35, 32%, 97%);
+  --ayur-warm: hsl(35, 32%, 98%);
+  --ayur-earth: hsl(35, 15%, 45%);
+  --sidebar-background: hsl(0, 0%, 98%);
+  --sidebar-foreground: hsl(240, 5.3%, 26.1%);
+  --sidebar-primary: hsl(240, 5.9%, 10%);
+  --sidebar-primary-foreground: hsl(0, 0%, 98%);
+  --sidebar-accent: hsl(240, 4.8%, 95.9%);
+  --sidebar-accent-foreground: hsl(240, 5.9%, 10%);
+  --sidebar-border: hsl(220, 13%, 91%);
+  --sidebar-ring: hsl(217.2, 91.2%, 59.8%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(84, 33%, 22%);
+  --primary-foreground: hsl(35, 32%, 98%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+  --ayur-primary: hsl(84, 33%, 22%);
+  --ayur-secondary: hsl(35, 40%, 70%);
+  --ayur-accent: hsl(113, 26%, 65%);
+  --ayur-neutral: hsl(240, 3.7%, 15.9%);
+  --ayur-warm: hsl(240, 10%, 3.9%);
+  --ayur-earth: hsl(35, 15%, 65%);
+  --sidebar-background: hsl(240, 5.9%, 10%);
+  --sidebar-foreground: hsl(240, 4.8%, 95.9%);
+  --sidebar-primary: hsl(224.3, 76.3%, 94.1%);
+  --sidebar-primary-foreground: hsl(240, 5.9%, 10%);
+  --sidebar-accent: hsl(240, 3.7%, 15.9%);
+  --sidebar-accent-foreground: hsl(240, 4.8%, 95.9%);
+  --sidebar-border: hsl(240, 3.7%, 15.9%);
+  --sidebar-ring: hsl(217.2, 91.2%, 59.8%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+.ayur-gradient {
+  background: linear-gradient(135deg, var(--ayur-warm) 0%, hsl(0, 0%, 100%) 50%, var(--ayur-neutral) 100%);
+}
+
+.ayur-shadow {
+  box-shadow: 0 10px 25px -5px rgba(45, 80, 22, 0.1), 0 10px 10px -5px rgba(45, 80, 22, 0.04);
+}
+
+.ayur-text-gradient {
+  background: linear-gradient(135deg, var(--ayur-primary), var(--ayur-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.font-serif {
+  font-family: 'Crimson Text', serif;
+}
