@@ -37,6 +37,7 @@ type AppointmentForm = z.infer<typeof appointmentSchema>;
 export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
+  const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const { toast } = useToast();
 
   const { data: hospitalSettings } = useQuery({
@@ -267,7 +268,7 @@ export default function HomePage() {
                 alt="Traditional Ayurvedic herbs and medicine setup"
                 className="rounded-2xl shadow-2xl w-full h-auto"
               />
-              
+
               {/* Floating Cards */}
               <div className="absolute -top-6 -left-6 bg-white p-4 rounded-xl shadow-lg">
                 <div className="flex items-center space-x-3">
@@ -370,7 +371,7 @@ export default function HomePage() {
                   <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-accent/20 flex items-center justify-center">
                     <UserRound className="text-primary text-2xl" />
                   </div>
-                  
+
                   <div className="space-y-4">
                     <div>
                       <h3 className="text-xl font-semibold text-primary">
@@ -385,7 +386,7 @@ export default function HomePage() {
                         </p>
                       )}
                     </div>
-                    
+
                     <div className="flex items-center justify-center space-x-4 pt-4 border-t border-accent/20">
                       <div className="text-center">
                         <div className="font-semibold text-primary">
@@ -398,7 +399,7 @@ export default function HomePage() {
                         <div className="text-xs text-ayur-earth">Patients</div>
                       </div>
                     </div>
-                    
+
                     <Button 
                       className="w-full bg-primary text-white hover:bg-primary/90"
                       onClick={() => scrollToSection('appointment')}
@@ -448,7 +449,7 @@ export default function HomePage() {
                       <p className="text-sm text-red-500">{form.formState.errors.name.message}</p>
                     )}
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="phone">
                       Phone Number <span className="text-red-500">*</span>
@@ -482,7 +483,7 @@ export default function HomePage() {
                       <p className="text-sm text-red-500">{form.formState.errors.preferredDate.message}</p>
                     )}
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="preferredTime">Preferred Time</Label>
                     <Select onValueChange={(value) => form.setValue("preferredTime", value)}>
@@ -625,7 +626,7 @@ export default function HomePage() {
                 alt="Modern Ayurvedic clinic interior"
                 className="rounded-2xl shadow-2xl w-full h-auto"
               />
-              
+
               <div className="absolute -bottom-6 left-6 right-6 bg-white p-4 rounded-xl shadow-lg">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-3">
@@ -748,7 +749,7 @@ export default function HomePage() {
           </div>
 
           <Separator className="my-8 bg-accent/20" />
-          
+
           <div className="text-center">
             <p className="text-ayur-neutral text-sm">
               © 2024 {hospitalSettings?.name || "Hospital Management System"}. All rights reserved. 

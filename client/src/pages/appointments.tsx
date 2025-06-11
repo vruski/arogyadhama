@@ -75,9 +75,9 @@ export default function AppointmentsPage() {
     const matchesSearch = !searchQuery || 
       appointment.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       appointment.phone.includes(searchQuery);
-    
+
     const matchesStatus = selectedStatus === "all" || appointment.status === selectedStatus;
-    
+
     return matchesSearch && matchesStatus;
   });
 
@@ -88,10 +88,10 @@ export default function AppointmentsPage() {
       completed: { variant: "outline" as const, icon: CheckCircle, color: "text-blue-600" },
       cancelled: { variant: "destructive" as const, icon: XCircle, color: "text-red-600" },
     };
-    
+
     const config = statusConfig[status as keyof typeof statusConfig] || statusConfig.pending;
     const Icon = config.icon;
-    
+
     return (
       <Badge variant={config.variant} className="flex items-center gap-1">
         <Icon className="h-3 w-3" />
@@ -143,7 +143,7 @@ export default function AppointmentsPage() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <Label htmlFor="status">Status</Label>
                 <Select value={selectedStatus} onValueChange={setSelectedStatus}>
@@ -313,7 +313,7 @@ function AppointmentActionDialog({
 }) {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState(appointment.status);
-  const [consultantId, setConsultantId] = useState(appointment.consultantId?.toString() || "");
+  const [consultantId, setConsultantId] = useState(appointment.consultantId?.toString() || "none");
   const [appointmentDate, setAppointmentDate] = useState("");
   const [notes, setNotes] = useState(appointment.notes || "");
 
@@ -322,7 +322,7 @@ function AppointmentActionDialog({
     onUpdate({
       id: appointment.id,
       status,
-      consultantId: consultantId ? parseInt(consultantId) : undefined,
+      consultantId: consultantId !== "none" ? parseInt(consultantId) : undefined,
       appointmentDate: appointmentDate || undefined,
       notes,
     });
@@ -349,7 +349,7 @@ function AppointmentActionDialog({
             Update appointment status and assign consultant
           </DialogDescription>
         </DialogHeader>
-        
+
         <div className="space-y-4">
           {/* Quick Actions */}
           {appointment.status === "pending" && (
@@ -397,7 +397,7 @@ function AppointmentActionDialog({
                   <SelectValue placeholder="Select consultant" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">No consultant</SelectItem>
+                  <SelectItem value="none">No consultant</SelectItem>
                   {consultants.map((consultant: any) => (
                     <SelectItem key={consultant.id} value={consultant.id.toString()}>
                       Dr. {consultant.name}
