@@ -16,6 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { FileUpload } from "@/components/ui/file-upload";
 import { 
   UserPlus, 
   Search, 
@@ -64,6 +65,7 @@ const opdVisitSchema = z.object({
   followUpDate: z.string().optional(),
   consultationFee: z.string().optional(),
   totalAmount: z.string().optional(),
+  attachments: z.array(z.string()).optional(),
 });
 
 type PatientForm = z.infer<typeof patientSchema>;
@@ -77,6 +79,7 @@ export default function AddOPD() {
   const [prescriptions, setPrescriptions] = useState<any[]>([]);
   const [selectedProcedures, setSelectedProcedures] = useState<any[]>([]);
   const [step, setStep] = useState<"patient" | "visit">("patient");
+  const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
 
   const { data: patients = [] } = useQuery({
     queryKey: ["/api/patients", { search: searchQuery }],
@@ -199,6 +202,7 @@ export default function AddOPD() {
       prescriptions: prescriptions.length > 0 ? prescriptions : undefined,
       procedures: selectedProcedures.length > 0 ? selectedProcedures : undefined,
       totalAmount: totalAmount.toString(),
+      attachments: uploadedFiles.map((file: File) => file.name),
     };
     visitMutation.mutate(visitData);
   };
@@ -246,16 +250,16 @@ export default function AddOPD() {
     let total = parseFloat(visitForm.getValues("consultationFee") || "0");
     
     // Add medicine costs
-    prescriptions.forEach(prescription => {
-      const medicine = medicines.find(m => m.id === prescription.medicineId);
+    prescriptions.forEach((prescription: any) => {
+      const medicine = medicines.find((m: any) => m.id === prescription.medicineId);
       if (medicine) {
         total += parseFloat(medicine.price) * prescription.quantity;
       }
     });
 
     // Add procedure costs
-    selectedProcedures.forEach(procedure => {
-      const proc = procedures.find(p => p.id === procedure.procedureId);
+    selectedProcedures.forEach((procedure: any) => {
+      const proc = procedures.find((p: any) => p.id === procedure.procedureId);
       if (proc && proc.price) {
         total += parseFloat(proc.price);
       }
@@ -269,6 +273,7 @@ export default function AddOPD() {
     setSearchQuery("");
     setPrescriptions([]);
     setSelectedProcedures([]);
+    setUploadedFiles([]);
     setStep("patient");
     patientForm.reset();
     visitForm.reset({
@@ -825,8 +830,8 @@ export default function AddOPD() {
                           {prescriptions.length > 0 && (
                             <>
                               <div className="font-medium mt-2">Medicines:</div>
-                              {prescriptions.map((prescription, index) => {
-                                const medicine = medicines.find(m => m.id === prescription.medicineId);
+                              {prescriptions.map((prescription: any, index: number) => {
+                                const medicine = medicines.find((m: any) => m.id === prescription.medicineId);
                                 const cost = medicine ? parseFloat(medicine.price) * prescription.quantity : 0;
                                 return (
                                   <div key={index} className="flex justify-between text-sm">
@@ -841,8 +846,8 @@ export default function AddOPD() {
                           {selectedProcedures.length > 0 && (
                             <>
                               <div className="font-medium mt-2">Procedures:</div>
-                              {selectedProcedures.map((procedure, index) => {
-                                const proc = procedures.find(p => p.id === procedure.procedureId);
+                              {selectedProcedures.map((procedure: any, index: number) => {
+                                const proc = procedures.find((p: any) => p.id === procedure.procedureId);
                                 const cost = proc?.price ? parseFloat(proc.price) : 0;
                                 return (
                                   <div key={index} className="flex justify-between text-sm">
