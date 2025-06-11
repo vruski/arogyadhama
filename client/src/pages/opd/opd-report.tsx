@@ -138,6 +138,22 @@ export default function OPDReport() {
     return <Badge variant={variants[status] || "secondary"}>{status}</Badge>;
   };
 
+  const getPaymentStatusBadge = (status: string) => {
+    const variants: Record<string, { variant: "default" | "secondary" | "destructive", icon: any }> = {
+      paid: { variant: "secondary", icon: CheckCircle },
+      pending: { variant: "destructive", icon: Clock },
+      partial: { variant: "default", icon: CreditCard },
+    };
+    const config = variants[status] || { variant: "secondary", icon: XCircle };
+    const Icon = config.icon;
+    return (
+      <Badge variant={config.variant} className="flex items-center gap-1">
+        <Icon className="h-3 w-3" />
+        {status}
+      </Badge>
+    );
+  };
+
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-IN', {
       year: 'numeric',
@@ -387,7 +403,10 @@ export default function OPDReport() {
                         </div>
                         
                         <div className="text-right space-y-2">
-                          {getStatusBadge(visit.status)}
+                          <div className="flex flex-col gap-1">
+                            {getStatusBadge(visit.status)}
+                            {getPaymentStatusBadge(visit.paymentStatus || 'pending')}
+                          </div>
                           <div className="text-sm font-medium text-primary">
                             {formatCurrency(visit.totalAmount || 0)}
                           </div>
@@ -427,10 +446,11 @@ export default function OPDReport() {
             
             {selectedVisit && (
               <Tabs defaultValue="general" className="w-full">
-                <TabsList className="grid w-full grid-cols-4">
+                <TabsList className="grid w-full grid-cols-5">
                   <TabsTrigger value="general">General</TabsTrigger>
                   <TabsTrigger value="vitals">Vitals</TabsTrigger>
                   <TabsTrigger value="prescription">Prescription</TabsTrigger>
+                  <TabsTrigger value="documents">Documents</TabsTrigger>
                   <TabsTrigger value="billing">Billing</TabsTrigger>
                 </TabsList>
 
@@ -561,6 +581,24 @@ export default function OPDReport() {
                   </Card>
                 </TabsContent>
 
+                <TabsContent value="documents" className="space-y-4">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">Uploaded Documents</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {selectedVisit.attachments && selectedVisit.attachments.length > 0 ? (
+                        <DocumentViewer 
+                          documents={selectedVisit.attachments} 
+                          title="Visit Documents" 
+                        />
+                      ) : (
+                        <p className="text-muted-foreground">No documents uploaded for this visit</p>
+                      )}
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
                 <TabsContent value="billing" className="space-y-4">
                   <Card>
                     <CardHeader>
@@ -574,11 +612,48 @@ export default function OPDReport() {
                         <div>
                           <strong>Total Amount:</strong> {formatCurrency(selectedVisit.totalAmount || 0)}
                         </div>
-                        <div>
-                          <strong>Payment Status:</strong> 
-                          <Badge variant={selectedVisit.paymentStatus === 'paid' ? 'default' : 'destructive'} className="ml-2">
-                            {selectedVisit.paymentStatus || 'pending'}
-                          </Badge>
+                        <div className="col-span-2">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <strong>Payment Status:</strong> 
+                              {getPaymentStatusBadge(selectedVisit.paymentStatus || 'pending')}
+                            </div>
+                            <div className="flex gap-2">
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => updatePaymentMutation.mutate({ 
+                                  visitId: selectedVisit.id, 
+                                  paymentStatus: 'pending' 
+                                })}
+                                disabled={updatePaymentMutation.isPending}
+                              >
+                                Mark Pending
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => updatePaymentMutation.mutate({ 
+                                  visitId: selectedVisit.id, 
+                                  paymentStatus: 'partial' 
+                                })}
+                                disabled={updatePaymentMutation.isPending}
+                              >
+                                Mark Partial
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="default"
+                                onClick={() => updatePaymentMutation.mutate({ 
+                                  visitId: selectedVisit.id, 
+                                  paymentStatus: 'paid' 
+                                })}
+                                disabled={updatePaymentMutation.isPending}
+                              >
+                                Mark Paid
+                              </Button>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </CardContent>
