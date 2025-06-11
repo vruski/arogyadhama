@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { FileUpload } from "@/components/ui/file-upload";
 import { 
   Dialog, 
   DialogContent, 
@@ -44,6 +45,7 @@ const consultantSchema = z.object({
   specialization: z.string().optional(),
   experience: z.number().min(0).optional(),
   role: z.literal("consultant"),
+  photo: z.string().optional(),
 });
 
 type ConsultantForm = z.infer<typeof consultantSchema>;
@@ -53,6 +55,7 @@ export default function Consultants() {
   const [editingConsultant, setEditingConsultant] = useState<any>(null);
   const [showForm, setShowForm] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [photoFiles, setPhotoFiles] = useState<File[]>([]);
 
   const { data: consultants = [], isLoading } = useQuery({
     queryKey: ["/api/consultants"],
@@ -127,9 +130,13 @@ export default function Consultants() {
   });
 
   const onSubmit = (data: ConsultantForm) => {
+    const formData = {
+      ...data,
+      photo: photoFiles.length > 0 ? photoFiles[0].name : editingConsultant?.photo,
+    };
     consultantMutation.mutate({
       id: editingConsultant?.id,
-      data,
+      data: formData,
     });
   };
 
@@ -153,6 +160,7 @@ export default function Consultants() {
     setEditingConsultant(null);
     setShowForm(false);
     setShowPassword(false);
+    setPhotoFiles([]);
     form.reset();
   };
 
@@ -323,6 +331,21 @@ export default function Consultants() {
                       {form.formState.errors.email.message}
                     </p>
                   )}
+                </div>
+
+                {/* Photo Upload Section */}
+                <div className="space-y-2">
+                  <Label>Consultant Photo</Label>
+                  <p className="text-sm text-muted-foreground">
+                    Upload a profile photo for the consultant (JPG, PNG only)
+                  </p>
+                  <FileUpload
+                    onFilesChange={setPhotoFiles}
+                    maxFiles={1}
+                    acceptedTypes={[".jpg", ".jpeg", ".png"]}
+                    maxSizePerFile={5}
+                    value={photoFiles}
+                  />
                 </div>
               </div>
 
