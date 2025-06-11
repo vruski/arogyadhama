@@ -34,6 +34,7 @@ export const hospitalSettings = pgTable("hospital_settings", {
   emergencyFee: text("emergency_fee").default("1000"),
   roomCharges: text("room_charges").default("2000"),
   registrationFee: text("registration_fee").default("100"),
+  allowNewRegistrations: boolean("allow_new_registrations").default(true),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 

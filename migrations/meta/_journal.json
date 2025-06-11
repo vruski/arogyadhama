@@ -15,6 +15,13 @@
       "when": 1749564987984,
       "tag": "0001_fluffy_blazing_skull",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1749656216654,
+      "tag": "0002_adorable_night_thrasher",
+      "breakpoints": true
     }
   ]
 }

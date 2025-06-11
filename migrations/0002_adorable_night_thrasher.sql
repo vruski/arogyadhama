@@ -1,0 +1,1 @@
+ALTER TABLE "hospital_settings" ADD COLUMN "allow_new_registrations" boolean DEFAULT true;

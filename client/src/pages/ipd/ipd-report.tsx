@@ -40,6 +40,7 @@ import {
 
 export default function IPDReport() {
   const { user } = useAuth();
+  const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedConsultant, setSelectedConsultant] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
@@ -95,6 +96,25 @@ export default function IPDReport() {
            (user?.id === consultantId ? user : null);
   };
 
+  const updatePaymentMutation = useMutation({
+    mutationFn: ({ admissionId, paymentStatus }: { admissionId: number; paymentStatus: string }) =>
+      apiRequest("PUT", `/api/ipd-admissions/${admissionId}`, { paymentStatus }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/ipd-admissions"] });
+      toast({
+        title: "Payment Status Updated",
+        description: "Payment status has been updated successfully.",
+      });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
   const filteredAdmissions = ipdAdmissions.filter((admission: any) => {
     const patient = getPatientInfo(admission.patientId);
     const matchesSearch = !searchQuery || 
@@ -116,6 +136,22 @@ export default function IPDReport() {
       discharged: "secondary",
     };
     return <Badge variant={variants[status] || "secondary"}>{status}</Badge>;
+  };
+
+  const getPaymentStatusBadge = (status: string) => {
+    const variants: Record<string, { variant: "default" | "secondary" | "destructive", icon: any }> = {
+      paid: { variant: "secondary", icon: CheckCircle },
+      pending: { variant: "destructive", icon: Clock },
+      partial: { variant: "default", icon: CreditCard },
+    };
+    const config = variants[status] || { variant: "secondary", icon: XCircle };
+    const Icon = config.icon;
+    return (
+      <Badge variant={config.variant} className="flex items-center gap-1">
+        <Icon className="h-3 w-3" />
+        {status}
+      </Badge>
+    );
   };
 
   const formatDate = (dateString: string) => {
