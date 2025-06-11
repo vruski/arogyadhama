@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { Switch } from "@/components/ui/switch";
 import { 
   Settings, 
   Building, 
@@ -35,6 +36,7 @@ const hospitalSettingsSchema = z.object({
   tagline: z.string().optional(),
   description: z.string().optional(),
   theme: z.string().optional(),
+  allowNewRegistrations: z.boolean().optional(),
 });
 
 const procedureSchema = z.object({
@@ -365,6 +367,24 @@ export default function Masters() {
                       {...hospitalForm.register("address")}
                       className="focus:ring-2 focus:ring-primary"
                     />
+                  </div>
+
+                  <Separator />
+
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div className="space-y-0.5">
+                        <Label htmlFor="allowNewRegistrations">Allow New Consultant Registrations</Label>
+                        <p className="text-sm text-muted-foreground">
+                          Enable or disable new consultant registration from the login page
+                        </p>
+                      </div>
+                      <Switch
+                        id="allowNewRegistrations"
+                        checked={hospitalForm.watch("allowNewRegistrations") ?? true}
+                        onCheckedChange={(checked) => hospitalForm.setValue("allowNewRegistrations", checked)}
+                      />
+                    </div>
                   </div>
 
                   <Separator />

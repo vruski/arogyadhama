@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
+import { apiRequest } from "@/lib/queryClient";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -42,6 +44,14 @@ export default function AuthPage() {
   const [, setLocation] = useLocation();
   const { loginMutation, registerMutation, user } = useAuth();
   const [activeTab, setActiveTab] = useState("login");
+
+  const { data: hospitalSettings } = useQuery({
+    queryKey: ["/api/hospital-settings"],
+    queryFn: async () => {
+      const response = await apiRequest("GET", "/api/hospital-settings");
+      return await response.json();
+    },
+  });
 
   const loginForm = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
@@ -128,9 +138,11 @@ export default function AuthPage() {
           
           <CardContent>
             <Tabs value={activeTab} onValueChange={setActiveTab}>
-              <TabsList className="grid w-full grid-cols-2">
+              <TabsList className={`grid w-full ${hospitalSettings?.allowNewRegistrations !== false ? 'grid-cols-2' : 'grid-cols-1'}`}>
                 <TabsTrigger value="login">Login</TabsTrigger>
-                <TabsTrigger value="register">Register</TabsTrigger>
+                {hospitalSettings?.allowNewRegistrations !== false && (
+                  <TabsTrigger value="register">Register</TabsTrigger>
+                )}
               </TabsList>
               
               <TabsContent value="login" className="space-y-4 mt-6">
