@@ -27,7 +27,8 @@ import {
   Activity,
   Stethoscope,
   Pill,
-  Calculator
+  Calculator,
+  Bed
 } from "lucide-react";
 
 const patientSchema = z.object({
@@ -533,7 +534,7 @@ export default function AddOPD() {
             {/* Visit Details */}
             <form onSubmit={visitForm.handleSubmit(onVisitSubmit)}>
               <Tabs defaultValue="vitals" className="w-full">
-                <TabsList className="grid w-full grid-cols-4">
+                <TabsList className="grid w-full grid-cols-5">
                   <TabsTrigger value="vitals">
                     <Activity className="w-4 h-4 mr-2" />
                     Vitals
@@ -541,6 +542,10 @@ export default function AddOPD() {
                   <TabsTrigger value="consultation">
                     <Stethoscope className="w-4 h-4 mr-2" />
                     Consultation
+                  </TabsTrigger>
+                  <TabsTrigger value="conversion">
+                    <Bed className="w-4 h-4 mr-2" />
+                    Convert IPD
                   </TabsTrigger>
                   <TabsTrigger value="prescriptions">
                     <Pill className="w-4 h-4 mr-2" />
@@ -698,6 +703,71 @@ export default function AddOPD() {
                           ))}
                         </div>
                       </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                <TabsContent value="conversion" className="space-y-4">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="font-serif text-primary">
+                        Convert to IPD Admission
+                      </CardTitle>
+                      <CardDescription>
+                        Convert this OPD visit to an IPD admission for further treatment
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <div className="flex items-center space-x-2">
+                          <Bed className="h-5 w-5 text-blue-600" />
+                          <div>
+                            <p className="font-medium text-blue-900">Ready for IPD Conversion</p>
+                            <p className="text-sm text-blue-700">
+                              Patient details and consultation data will be transferred to IPD admission
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="admissionReason">Reason for Admission</Label>
+                          <Textarea
+                            id="admissionReason"
+                            placeholder="Why is IPD admission required?"
+                            rows={3}
+                            className="focus:ring-2 focus:ring-primary"
+                          />
+                        </div>
+                        
+                        <div className="space-y-2">
+                          <Label htmlFor="roomPreference">Room Preference</Label>
+                          <Select>
+                            <SelectTrigger className="focus:ring-2 focus:ring-primary">
+                              <SelectValue placeholder="Select room type" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="general">General Ward</SelectItem>
+                              <SelectItem value="semi-private">Semi-Private</SelectItem>
+                              <SelectItem value="private">Private Room</SelectItem>
+                              <SelectItem value="deluxe">Deluxe Room</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+
+                      <Button
+                        type="button"
+                        className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                        onClick={() => {
+                          // This will be handled after OPD visit creation
+                          console.log("Convert to IPD");
+                        }}
+                      >
+                        <Bed className="w-4 h-4 mr-2" />
+                        Convert to IPD Admission
+                      </Button>
                     </CardContent>
                   </Card>
                 </TabsContent>

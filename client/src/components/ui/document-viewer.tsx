@@ -63,15 +63,30 @@ export function DocumentViewer({ documents, title = "Documents" }: DocumentViewe
                     <DialogTitle>{doc}</DialogTitle>
                   </DialogHeader>
                   <div className="flex items-center justify-center min-h-[400px] bg-muted rounded-lg">
-                    <div className="text-center space-y-4">
+                    {['jpg', 'jpeg', 'png'].includes(doc.split('.').pop()?.toLowerCase() || '') ? (
+                      <img 
+                        src={`/api/documents/${doc}`} 
+                        alt={doc}
+                        className="max-w-full max-h-full object-contain"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.style.display = 'none';
+                          target.nextElementSibling?.classList.remove('hidden');
+                        }}
+                      />
+                    ) : (
+                      <iframe
+                        src={`/api/documents/${doc}`}
+                        className="w-full h-full border-0"
+                        title={doc}
+                      />
+                    )}
+                    <div className="text-center space-y-4 hidden">
                       {getFileIcon(doc)}
                       <div>
                         <p className="font-medium">{doc}</p>
                         <p className="text-sm text-muted-foreground">
-                          Document preview not available
-                        </p>
-                        <p className="text-xs text-muted-foreground mt-2">
-                          In a real implementation, this would show the actual document content
+                          Document could not be displayed
                         </p>
                       </div>
                     </div>
