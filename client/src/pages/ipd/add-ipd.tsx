@@ -16,6 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { FileUpload } from "@/components/ui/file-upload";
 import { 
   Bed, 
   Search, 
@@ -36,6 +37,7 @@ const ipdAdmissionSchema = z.object({
   bedNumber: z.string().optional(),
   admissionDiagnosis: z.string().optional(),
   advanceAmount: z.string().optional(),
+  attachments: z.array(z.string()).optional(),
 });
 
 type IpdAdmissionForm = z.infer<typeof ipdAdmissionSchema>;
@@ -46,6 +48,7 @@ export default function AddIPD() {
   const [selectedPatient, setSelectedPatient] = useState<any>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [convertFromOPD, setConvertFromOPD] = useState<any>(null);
+  const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
 
   const { data: patients = [] } = useQuery({
     queryKey: ["/api/patients", { search: searchQuery }],
@@ -104,7 +107,11 @@ export default function AddIPD() {
   });
 
   const onSubmit = (data: IpdAdmissionForm) => {
-    admissionMutation.mutate(data);
+    const admissionData = {
+      ...data,
+      attachments: uploadedFiles.map((file: File) => file.name),
+    };
+    admissionMutation.mutate(admissionData);
   };
 
   const selectPatient = (patient: any) => {
@@ -128,6 +135,7 @@ export default function AddIPD() {
     setSelectedPatient(null);
     setSearchQuery("");
     setConvertFromOPD(null);
+    setUploadedFiles([]);
     form.reset({
       patientId: 0,
       consultantId: user?.id || 0,
@@ -420,6 +428,28 @@ export default function AddIPD() {
                       placeholder="Primary diagnosis and reason for admission"
                       {...form.register("admissionDiagnosis")}
                       className="focus:ring-2 focus:ring-primary"
+                    />
+                  </div>
+
+                  <Separator />
+
+                  {/* Document Upload Section */}
+                  <div className="space-y-4">
+                    <div>
+                      <Label className="text-base font-medium flex items-center gap-2">
+                        <FileText className="h-4 w-4" />
+                        Upload Documents
+                      </Label>
+                      <p className="text-sm text-muted-foreground mt-1">
+                        Upload medical reports, test results, or relevant documents
+                      </p>
+                    </div>
+                    <FileUpload
+                      onFilesChange={setUploadedFiles}
+                      maxFiles={5}
+                      acceptedTypes={[".pdf", ".jpg", ".jpeg", ".png"]}
+                      maxSizePerFile={10}
+                      value={uploadedFiles}
                     />
                   </div>
 

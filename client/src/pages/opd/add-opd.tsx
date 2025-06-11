@@ -867,9 +867,31 @@ export default function AddOPD() {
                         </div>
                       </div>
 
+                      {/* Document Upload Section */}
+                      <Card className="mt-6">
+                        <CardHeader>
+                          <CardTitle className="flex items-center gap-2">
+                            <FileText className="h-5 w-5" />
+                            Upload Documents
+                          </CardTitle>
+                          <CardDescription>
+                            Upload medical reports, test results, or relevant documents
+                          </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                          <FileUpload
+                            onFilesChange={setUploadedFiles}
+                            maxFiles={5}
+                            acceptedTypes={[".pdf", ".jpg", ".jpeg", ".png"]}
+                            maxSizePerFile={10}
+                            value={uploadedFiles}
+                          />
+                        </CardContent>
+                      </Card>
+
                       <Button
                         type="submit"
-                        className="w-full bg-primary text-white hover:bg-primary/90"
+                        className="w-full bg-primary text-white hover:bg-primary/90 mt-6"
                         disabled={visitMutation.isPending}
                       >
                         {visitMutation.isPending ? (
