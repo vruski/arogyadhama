@@ -19,7 +19,8 @@ import {
   PlusCircle,
   Calendar,
   AlertTriangle,
-  TrendingUp
+  TrendingUp,
+  CalendarCheck
 } from "lucide-react";
 
 interface SidebarItem {
@@ -107,6 +108,11 @@ export default function Sidebar() {
       href: "/appointments",
       icon: Calendar,
       badge: dashboardStats?.pendingAppointments,
+    },
+    {
+      label: "Patient Follow-up",
+      href: "/patient-followup",
+      icon: CalendarCheck,
     },
   ];
 

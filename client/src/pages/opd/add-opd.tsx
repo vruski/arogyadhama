@@ -218,6 +218,70 @@ export default function AddOPD() {
     setSearchQuery("");
   };
 
+  const handleOpdToIpdConversion = () => {
+    if (!selectedPatient) {
+      toast({
+        title: "Error",
+        description: "Please select a patient first.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // First create the OPD visit, then convert to IPD
+    const visitData = visitForm.getValues();
+    const totalAmount = calculateTotal();
+    const opdNumber = `OPD${Date.now()}`;
+    
+    const visitPayload = {
+      ...visitData,
+      opdNumber,
+      prescriptions: prescriptions.length > 0 ? prescriptions : undefined,
+      procedures: selectedProcedures.length > 0 ? selectedProcedures : undefined,
+      consultationFee: visitData.consultationFee,
+      totalAmount: totalAmount.toString(),
+      attachments: uploadedFiles.map((file: File) => file.name),
+    };
+
+    // Create OPD visit first
+    apiRequest("POST", "/api/opd-visits", visitPayload)
+      .then(response => response.json())
+      .then(opdVisit => {
+        // Now create IPD admission
+        const ipdData = {
+          patientId: selectedPatient.id,
+          consultantId: visitData.consultantId,
+          ipdNumber: `IPD${Date.now()}`,
+          roomType: "general",
+          admissionDiagnosis: visitData.diagnosis || "Referred from OPD",
+          admissionReason: `Converted from OPD visit ${opdNumber}`,
+          status: "admitted",
+          totalAmount: "0",
+          advanceAmount: "0",
+          paymentStatus: "pending"
+        };
+
+        return apiRequest("POST", "/api/ipd-admissions", ipdData);
+      })
+      .then(response => response.json())
+      .then(ipdAdmission => {
+        toast({
+          title: "Conversion Successful",
+          description: `Patient converted to IPD admission ${ipdAdmission.ipdNumber}`,
+        });
+        resetForm();
+        // Optionally navigate to IPD section
+        window.location.href = "/ipd/report";
+      })
+      .catch(error => {
+        toast({
+          title: "Conversion Failed",
+          description: error.message || "Failed to convert OPD to IPD",
+          variant: "destructive",
+        });
+      });
+  };
+
   const addPrescription = () => {
     setPrescriptions([...prescriptions, {
       medicineId: 0,
@@ -760,10 +824,8 @@ export default function AddOPD() {
                       <Button
                         type="button"
                         className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-                        onClick={() => {
-                          // This will be handled after OPD visit creation
-                          console.log("Convert to IPD");
-                        }}
+                        onClick={() => handleOpdToIpdConversion()}
+                        disabled={!selectedPatient}
                       >
                         <Bed className="w-4 h-4 mr-2" />
                         Convert to IPD Admission
