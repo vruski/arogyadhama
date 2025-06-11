@@ -13,6 +13,7 @@ import { Calendar, Clock, FileText, Phone, User, CheckCircle, XCircle, AlertCirc
 import { apiRequest, queryClient } from "../lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import DashboardLayout from "@/components/layout/dashboard-layout";
+import { DocumentViewer } from "@/components/ui/document-viewer";
 
 export default function AppointmentsPage() {
   const [selectedStatus, setSelectedStatus] = useState("all");
@@ -270,14 +271,7 @@ export default function AppointmentsPage() {
                           )}
                         </TableCell>
                         <TableCell>
-                          {appointment.attachments && appointment.attachments.length > 0 ? (
-                            <div className="flex items-center gap-1">
-                              <FileText className="h-4 w-4 text-blue-600" />
-                              <span className="text-sm">{appointment.attachments.length} files</span>
-                            </div>
-                          ) : (
-                            <span className="text-muted-foreground text-sm">No documents</span>
-                          )}
+                          <DocumentViewer documents={appointment.attachments || []} />
                         </TableCell>
                         <TableCell>
                           <AppointmentActionDialog

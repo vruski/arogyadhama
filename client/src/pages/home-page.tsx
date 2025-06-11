@@ -30,6 +30,7 @@ const appointmentSchema = z.object({
   preferredDate: z.string().min(1, "Please select a date"),
   preferredTime: z.string().optional(),
   complaints: z.string().optional(),
+  attachments: z.array(z.string()).optional(),
 });
 
 type AppointmentForm = z.infer<typeof appointmentSchema>;
@@ -76,6 +77,7 @@ export default function HomePage() {
         description: "We will contact you within 24 hours to confirm your appointment.",
       });
       form.reset();
+      setUploadedFiles([]);
     },
     onError: (error: Error) => {
       toast({
@@ -87,11 +89,9 @@ export default function HomePage() {
   });
 
   const onSubmit = (data: AppointmentForm) => {
-    // Convert uploaded files to base64 strings for storage
-    const attachments = uploadedFiles.map((file: File) => file.name);
     appointmentMutation.mutate({
       ...data,
-      attachments,
+      attachments: uploadedFiles.map((file: File) => file.name),
     });
   };
 
