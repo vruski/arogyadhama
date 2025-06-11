@@ -421,6 +421,27 @@ export default function IPDReport() {
                           <div className="text-sm font-medium text-primary">
                             {formatCurrency(admission.totalAmount || 0)}
                           </div>
+                          <div className="flex items-center justify-end space-x-2">
+                            <Badge variant={admission.paymentStatus === 'paid' ? 'default' : 'destructive'} className="text-xs">
+                              {admission.paymentStatus || 'pending'}
+                            </Badge>
+                            {admission.paymentStatus !== 'paid' && (
+                              <Button
+                                size="sm"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  updatePaymentMutation.mutate({ 
+                                    admissionId: admission.id, 
+                                    paymentStatus: 'paid' 
+                                  });
+                                }}
+                                disabled={updatePaymentMutation.isPending}
+                                className="bg-green-600 hover:bg-green-700 text-white text-xs px-2 py-1 h-6"
+                              >
+                                Pay
+                              </Button>
+                            )}
+                          </div>
                           <div className="text-xs text-muted-foreground">
                             {stayDuration} day{stayDuration !== 1 ? 's' : ''} stay
                           </div>
@@ -546,6 +567,10 @@ export default function IPDReport() {
                   </Card>
                 </TabsContent>
 
+                <TabsContent value="documents" className="space-y-4">
+                  <DocumentViewer documents={selectedAdmission.documents || []} />
+                </TabsContent>
+
                 <TabsContent value="billing" className="space-y-4">
                   <Card>
                     <CardHeader>
@@ -559,11 +584,26 @@ export default function IPDReport() {
                         <div>
                           <strong>Advance Amount:</strong> {formatCurrency(selectedAdmission.advanceAmount || 0)}
                         </div>
-                        <div>
-                          <strong>Payment Status:</strong> 
-                          <Badge variant={selectedAdmission.paymentStatus === 'paid' ? 'default' : 'destructive'} className="ml-2">
-                            {selectedAdmission.paymentStatus || 'pending'}
-                          </Badge>
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <strong>Payment Status:</strong> 
+                            <Badge variant={selectedAdmission.paymentStatus === 'paid' ? 'default' : 'destructive'} className="ml-2">
+                              {selectedAdmission.paymentStatus || 'pending'}
+                            </Badge>
+                          </div>
+                          {selectedAdmission.paymentStatus !== 'paid' && (
+                            <Button
+                              size="sm"
+                              onClick={() => updatePaymentMutation.mutate({ 
+                                admissionId: selectedAdmission.id, 
+                                paymentStatus: 'paid' 
+                              })}
+                              disabled={updatePaymentMutation.isPending}
+                              className="bg-green-600 hover:bg-green-700 text-white"
+                            >
+                              {updatePaymentMutation.isPending ? "Updating..." : "Mark Paid"}
+                            </Button>
+                          )}
                         </div>
                         <div>
                           <strong>Balance Due:</strong> 
