@@ -197,10 +197,13 @@ export default function AddOPD() {
 
   const onVisitSubmit = (data: OpdVisitForm) => {
     const totalAmount = calculateTotal();
+    const opdNumber = `OPD${Date.now()}`;
     const visitData = {
       ...data,
+      opdNumber,
       prescriptions: prescriptions.length > 0 ? prescriptions : undefined,
       procedures: selectedProcedures.length > 0 ? selectedProcedures : undefined,
+      consultationFee: data.consultationFee,
       totalAmount: totalAmount.toString(),
       attachments: uploadedFiles.map((file: File) => file.name),
     };
@@ -628,7 +631,7 @@ export default function AddOPD() {
                           <SelectContent>
                             {consultants.map((consultant: any) => (
                               <SelectItem key={consultant.id} value={consultant.id.toString()}>
-                                {consultant.name}
+                                {consultant.name || consultant.username}
                               </SelectItem>
                             ))}
                           </SelectContent>
