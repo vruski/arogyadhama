@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useAuth } from "@/hooks/use-auth";
+import { useToast } from "@/hooks/use-toast";
 import DashboardLayout from "@/components/layout/dashboard-layout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { DocumentViewer } from "@/components/ui/document-viewer";
 import { 
   Dialog, 
   DialogContent, 
@@ -28,11 +30,16 @@ import {
   TrendingUp,
   Download,
   Phone,
-  MapPin
+  MapPin,
+  CreditCard,
+  CheckCircle,
+  XCircle,
+  Clock
 } from "lucide-react";
 
 export default function OPDReport() {
   const { user } = useAuth();
+  const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedConsultant, setSelectedConsultant] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
@@ -87,6 +94,25 @@ export default function OPDReport() {
     return consultants.find((c: any) => c.id === consultantId) || 
            (user?.id === consultantId ? user : null);
   };
+
+  const updatePaymentMutation = useMutation({
+    mutationFn: ({ visitId, paymentStatus }: { visitId: number; paymentStatus: string }) =>
+      apiRequest("PUT", `/api/opd-visits/${visitId}`, { paymentStatus }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/opd-visits"] });
+      toast({
+        title: "Payment Status Updated",
+        description: "Payment status has been updated successfully.",
+      });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
 
   const filteredVisits = opdVisits.filter((visit: any) => {
     const patient = getPatientInfo(visit.patientId);
